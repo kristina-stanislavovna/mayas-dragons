@@ -19,11 +19,15 @@ public class DragonRandomFlyGoal extends Goal {
 
     @Override
     public boolean canUse() {
-//        return dragon.onGround()
-//                && !dragon.isFlying()
-//                && dragon.getRandom().nextInt(200) == 0;
-        return false;
+        return dragon.onGround()
+                && !dragon.isFlying()
+                && dragon.getRandom().nextInt(200) == 0;
     }
+    @Override
+    public boolean canContinueToUse() {
+        return dragon.isFlying();
+    }
+
     @Override
     public void start() {
         System.out.println("DragonRandomFlyGoal START");

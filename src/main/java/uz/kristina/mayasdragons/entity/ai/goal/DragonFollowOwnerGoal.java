@@ -27,9 +27,7 @@ public class DragonFollowOwnerGoal extends Goal {
             return false;
         }
 
-        if (dragon.isFlying()) {
-            return false;
-        }
+
 
         double distanceToOwner = dragon.distanceToSqr(foundOwner);
 
@@ -45,9 +43,8 @@ public class DragonFollowOwnerGoal extends Goal {
     @Override
     public void start() {
         System.out.println("FOLLOW OWNER: START");
-        dragon.startFlying();
+        dragon.keepFlying();
     }
-
     @Override
     public void tick() {
 
