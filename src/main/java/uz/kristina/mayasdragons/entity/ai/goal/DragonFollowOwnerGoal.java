@@ -80,6 +80,7 @@ public class DragonFollowOwnerGoal extends Goal {
     }
     @Override
     public void stop() {
+        dragon.startLanding();
         System.out.println("FOLLOW OWNER: STOP");
     }
 }
