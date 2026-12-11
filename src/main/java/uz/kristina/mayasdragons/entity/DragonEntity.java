@@ -216,7 +216,7 @@ public class DragonEntity extends TamableAnimal {
 
                 } else if (this.landingTicks > 0) {
 
-                    this.landingTicks--;
+                    this.landingTicks = Math.max(1, this.landingTicks - 1);
 
                     this.setNoGravity(true);
 
@@ -329,7 +329,17 @@ public class DragonEntity extends TamableAnimal {
                 0.15D,
                 this.getDeltaMovement().z
         );
+
     }
+    public void startLanding() {
+        if (!this.isFlying()) {
+            return;
+        }
+
+        this.flightTicks = 0;
+        this.landingTicks = 40;
+    }
+
 
     @Override
     public boolean causeFallDamage(
