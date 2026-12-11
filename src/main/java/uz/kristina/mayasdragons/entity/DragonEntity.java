@@ -56,6 +56,7 @@ public class DragonEntity extends TamableAnimal {
         super.defineSynchedData(builder);
         builder.define(DATA_GROWTH_TICKS, 0);
         builder.define(DATA_FLYING, false);
+        builder.define(DATA_ADMIRING_FLOWER, false);
     }
 
     public static AttributeSupplier.Builder createDragonAttributes() {
@@ -299,6 +300,11 @@ public class DragonEntity extends TamableAnimal {
                     DragonEntity.class,
                     EntityDataSerializers.BOOLEAN
             );
+    private static final EntityDataAccessor<Boolean> DATA_ADMIRING_FLOWER =
+            SynchedEntityData.defineId(
+                    DragonEntity.class,
+                    EntityDataSerializers.BOOLEAN
+            );
 
 
     private int flightTicks = 0;
@@ -318,6 +324,13 @@ public class DragonEntity extends TamableAnimal {
 
     public void setFlying(boolean flying) {
         this.entityData.set(DATA_FLYING, flying);
+    }
+    public boolean isAdmiringFlower() {
+        return this.entityData.get(DATA_ADMIRING_FLOWER);
+    }
+
+    public void setAdmiringFlower(boolean admiring) {
+        this.entityData.set(DATA_ADMIRING_FLOWER, admiring);
     }
     public void keepFlying() {
 
