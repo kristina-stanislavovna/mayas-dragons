@@ -2,6 +2,7 @@ package uz.kristina.mayasdragons.entity;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
@@ -385,6 +386,10 @@ public class DragonEntity extends TamableAnimal {
 
             if (!this.level().isClientSide()) {
                 this.tame(player);
+                this.level().broadcastEntityEvent(
+                        this,
+                        EntityEvent.TAMING_SUCCEEDED
+                );
                 System.out.println("DRAGON TAMED: " + player.getName().getString());
             }
 
