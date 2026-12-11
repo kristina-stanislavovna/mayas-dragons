@@ -7,4 +7,5 @@ public class DragonEntityRenderState extends LivingEntityRenderState {
 
     public DragonGrowthStage growthStage;
     public boolean flying;
+    public boolean admiringFlower;
 }

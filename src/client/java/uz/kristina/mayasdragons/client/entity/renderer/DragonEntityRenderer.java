@@ -41,6 +41,7 @@ public class DragonEntityRenderer extends MobRenderer<
 
         state.growthStage = entity.getGrowthStage();
         state.flying = entity.isFlying();
+        state.admiringFlower = entity.isAdmiringFlower();
     }
 
 

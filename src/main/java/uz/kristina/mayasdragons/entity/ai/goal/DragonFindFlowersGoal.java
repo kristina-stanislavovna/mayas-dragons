@@ -115,6 +115,8 @@ public class DragonFindFlowersGoal extends Goal {
     public void stop() {
         dragon.getNavigation().stop();
 
+        dragon.setAdmiringFlower(false);
+
         targetFlower = null;
         admireUntilTick = 0;
 
@@ -143,6 +145,8 @@ public class DragonFindFlowersGoal extends Goal {
             dragon.getNavigation().stop();
 
             admireUntilTick = dragon.tickCount + ADMIRING_TIME;
+
+            dragon.setAdmiringFlower(true);
 
             System.out.println("DRAGON ADMIRING FLOWER");
         }

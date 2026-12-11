@@ -91,6 +91,28 @@ public class DragonEntityModel extends EntityModel<DragonEntityRenderState> {
         this.neck.xRot += headCompensation * 0.02F;
         this.head.xRot -= headCompensation * 0.03F;
 
+        if (state.admiringFlower && !state.flying) {
+
+            // Опускаем шею и голову, имитируем принюхивание
+            float sniff = (float) Math.sin(state.ageInTicks * 0.25F);
+
+            this.neck.xRot = 0.25F + sniff * 0.03F;
+            this.head.xRot = 0.20F + sniff * 0.05F;
+
+            // Довольное виляние хвостом
+            float happyTail = (float) Math.sin(state.ageInTicks * 0.25F);
+
+            this.tail.yRot = happyTail * 0.12F;
+            this.tailMiddle.yRot = happyTail * 0.18F;
+            this.tailTip.yRot = happyTail * 0.25F;
+
+            // Лёгкое подрагивание крыльев
+            float happyWings = (float) Math.sin(state.ageInTicks * 0.30F) * 0.06F;
+
+            this.leftWing.zRot = happyWings;
+            this.rightWing.zRot = -happyWings;
+        }
+
     }
 
     public static LayerDefinition createBodyLayer() {
