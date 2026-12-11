@@ -23,6 +23,7 @@ import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
+import uz.kristina.mayasdragons.entity.ai.goal.DragonFindFlowersGoal;
 import uz.kristina.mayasdragons.entity.ai.goal.DragonRandomFlyGoal;import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -109,6 +110,11 @@ public class DragonEntity extends TamableAnimal {
         this.goalSelector.addGoal(
                 1,
                 new DragonFollowOwnerGoal(this)
+        );
+
+        this.goalSelector.addGoal(
+                2,
+                new DragonFindFlowersGoal(this)
         );
 
         this.goalSelector.addGoal(
