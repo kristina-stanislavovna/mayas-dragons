@@ -76,31 +76,60 @@ public class DragonEntity extends TamableAnimal {
         return null;
     }
 
+//    @Override
+//    protected void registerGoals() {
+//        this.goalSelector.addGoal(
+//                1,
+//                new DragonFollowOwnerGoal(this)
+//        );
+//        this.goalSelector.addGoal(
+//                1,
+//                new DragonRandomFlyGoal(this)
+//        );
+//        this.goalSelector.addGoal(
+//                1,
+//                new RandomStrollGoal(this, 0.8)
+//        );
+//
+//        this.goalSelector.addGoal(
+//                2,
+//                new LookAtPlayerGoal(this, Player.class, 6.0F)
+//        );
+//
+//        this.goalSelector.addGoal(
+//                3,
+//                new RandomLookAroundGoal(this)
+//        );
+//
+//    }
+
     @Override
     protected void registerGoals() {
+
         this.goalSelector.addGoal(
                 1,
                 new DragonFollowOwnerGoal(this)
         );
+
         this.goalSelector.addGoal(
-                1,
+                3,
                 new DragonRandomFlyGoal(this)
         );
+
         this.goalSelector.addGoal(
-                1,
+                4,
                 new RandomStrollGoal(this, 0.8)
         );
 
         this.goalSelector.addGoal(
-                2,
+                5,
                 new LookAtPlayerGoal(this, Player.class, 6.0F)
         );
 
         this.goalSelector.addGoal(
-                3,
+                6,
                 new RandomLookAroundGoal(this)
         );
-
     }
 
     public DragonGrowthStage getGrowthStage() {
